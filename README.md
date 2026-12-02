@@ -101,6 +101,10 @@ php artisan serve
 http://localhost:8000
 ```
 
+## 검증
+
+`composer test`는 기본 화면과 입고·출고 저장, 금액 재계산, 필수 입력 검증을 확인합니다. 테스트 DB는 메모리 SQLite이므로 PHP의 `pdo_sqlite` 확장이 필요합니다.
+
 ## 샘플 로그인
 
 ```text

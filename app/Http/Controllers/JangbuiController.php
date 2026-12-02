@@ -2,8 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\Request;
+use App\Http\Requests\LedgerMovementRequest;
 use App\Models\Product;
 use App\Models\Jangbu;
 
@@ -56,10 +55,9 @@ class JangbuiController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(LedgerMovementRequest $request)
     {
-		$row = new Jangbu;
-		$this->save_row($request, $row);
+		Jangbu::create($request->movement());
 		
 		$tmp = $this->qstring();
 		return redirect('jangbui' . $tmp);
@@ -74,8 +72,7 @@ class JangbuiController extends Controller
 		
         $data['row'] = Jangbu::leftjoin('products','jangbus.products_id','=','products.id')->
 			select('jangbus.*', 'products.name as product_name')->
-			where('jangbus.id','=',$id)->first();
-		;
+			where('jangbus.io', 0)->findOrFail($id);
 		return view('jangbui.show', $data);
     }
 
@@ -87,17 +84,16 @@ class JangbuiController extends Controller
 		$data['list']=$this->getlist_product();
 		
 		$data['tmp'] = $this->qstring();	
-        $data['row'] = Jangbu::find( $id );
+        $data['row'] = Jangbu::where('io', 0)->findOrFail($id);
 		return view('jangbui.edit', $data);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, $id)
+    public function update(LedgerMovementRequest $request, $id)
     {
-		$row = Jangbu::find($id);
-		$this->save_row($request, $row);
+		Jangbu::where('io', 0)->findOrFail($id)->update($request->movement());
 		
 		$tmp = $this->qstring();
 		return redirect('jangbui' . $tmp);
@@ -108,35 +104,11 @@ class JangbuiController extends Controller
      */
     public function destroy(string $id)
     {
-        Jangbu::find($id)->delete();
+        Jangbu::where('io', 0)->findOrFail($id)->delete();
 		
 		$tmp = $this->qstring();
 		return redirect('jangbui' . $tmp);
     }
-	
-	public function save_row(Request $request, $row)
-	{
-		$request->validate([
-			'writeday' => 'required|date',
-			'products_id' => 'required'
-		],
-		[
-			'writeday.required' => '날짜는 필수입력입니다.',
-			'products_id.required' => '제품명은 필수입력입니다.',
-			'writeday.date' => '날짜형식이 잘못되었습니다.',
-		]);
-
-		$row->io          = 0;
-		$row->writeday    = $request->input('writeday');
-		$row->products_id = $request->input('products_id');
-		$row->price       = $request->input('price');
-		$row->numi        = $request->input('numi');
-		$row->numo        = 0;
-		$row->prices      = $request->input('prices');
-		$row->bigo        = $request->input('bigo');
-		
-		$row->save();
-	}
 	
 	public function qstring()
 	{
