@@ -76,6 +76,7 @@
 			<div class="d-inline-flex">
 				<input type="text" name="price" size="20" maxlength="20" value="{{ old('price') }}" class="form-control form-control-sm" onChange="cal_prices();">
 			</div>
+		@error('price') {{ $message }} @enderror
 		</td>
 	</tr>
 	<tr>
@@ -84,6 +85,7 @@
 			<div class="d-inline-flex">
 				<input type="text" name="numo" size="20" maxlength="20" value="{{ old('numo') }}" class="form-control form-control-sm" onChange="cal_prices();">
 			</div>
+		@error('numo') {{ $message }} @enderror
 		</td>
 	</tr>
 	<tr>
@@ -92,6 +94,7 @@
 			<div class="d-inline-flex">
 				<input type="text" name="prices" size="20" maxlength="20" value="{{ old('prices') }}" class="form-control form-control-sm" readonly>
 			</div>
+		@error('prices') {{ $message }} @enderror
 		</td>
 	</tr>
 	<tr>
@@ -100,6 +103,7 @@
 			<div class="d-inline-flex">
 				<input type="text" name="bigo" size="20" maxlength="20" value="{{ old('bigo') }}" class="form-control form-control-sm">
 			</div>
+		@error('bigo') {{ $message }} @enderror
 		</td>
 	</tr>
 
